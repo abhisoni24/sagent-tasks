@@ -1,0 +1,213 @@
+{
+  "$schema": "./demo.schema.json",
+  "sagentDemo": 1,
+  "name": "sagent-tasks",
+  "about": "Static demo data for Sagent. It stands in for three things a real deployment would need: Copilot telling Sagent which lines it wrote, a local model for confidence checks, and a week of real use. Times are relative to when the demo loads.",
+  "assistant": "Copilot (online)",
+  "reset": [
+    "users.py",
+    "tests/test_users.py",
+    "app/auth.py",
+    "app/reset.py",
+    "app/session.py",
+    "app/upload.py",
+    "app/validators.py"
+  ],
+  "blocks": {
+    "auth-login": {"file": "app/auth.py", "lines": "9-13", "at": "yesterday 23:04", "request": "add a password reset", "before": "before/auth.py"},
+    "auth-reset": {"file": "app/auth.py", "lines": "15-23", "edited": [20], "at": "yesterday 23:06", "request": "add a password reset", "before": "before/auth.py"},
+    "reset": {"file": "app/reset.py", "lines": "1-11", "at": "yesterday 23:02", "request": "add a password reset", "reviewed": "yesterday 23:06", "before": null},
+    "session": {"file": "app/session.py", "lines": "6-13", "at": "tue 16:12", "request": "add an API key check and signed sessions", "before": "before/session.py"},
+    "upload-endpoint": {"file": "app/upload.py", "lines": "15-21", "at": "tue 16:20", "request": "add an upload endpoint", "before": "before/upload-endpoint.py"},
+    "upload-thumbnails": {"file": "app/upload.py", "lines": "24-31", "at": "tue 16:47", "request": "make thumbnails for uploads", "reviewed": "tue 17:17", "before": "before/upload-thumbnails.py"},
+    "validators": {"file": "app/validators.py", "lines": "6-12", "at": "now-2m", "request": "Add input validators for email and age to validators.py.", "before": "before/validators.py"}
+  },
+  "history": [
+    {"block": "reset", "look": 9},
+    {"block": "auth-login", "look": 0},
+    {"block": "auth-reset", "look": 0},
+    {"block": "session", "look": 2},
+    {"block": "upload-endpoint", "look": 1},
+    {"block": "upload-thumbnails", "look": 3, "flags": [{"rule": "command-injection", "opened": "tue 17:16", "reviewed": "tue 17:17"}]},
+    {"block": "validators", "look": 4},
+    {"file": "app/export.py", "at": "mon 11:05", "lines": 12, "look": 41, "reviewed": "mon 11:06", "flags": [{"rule": "hardcoded-secret", "line": 9, "opened": "mon 11:05", "reviewed": "mon 11:06"}]},
+    {"file": "app/db.py", "at": "mon 09:10", "lines": 6, "look": 3},
+    {"file": "app/mailer.py", "at": "mon 10:13", "lines": 14, "look": 4},
+    {"file": "tests/test_users.py", "at": "mon 11:16", "lines": 4, "look": 2},
+    {"file": "app/auth.py", "at": "mon 12:19", "lines": 9, "look": 3, "assistant": "Local model"},
+    {"file": "app/reset.py", "at": "mon 13:22", "lines": 22, "look": 5},
+    {"file": "users.py", "at": "mon 14:25", "lines": 7, "look": 3},
+    {"file": "app/__init__.py", "at": "mon 15:28", "lines": 12, "look": 6},
+    {"file": "app/db.py", "at": "tue 09:31", "lines": 5, "look": 3, "assistant": "Local model"},
+    {"file": "app/mailer.py", "at": "tue 10:34", "lines": 8, "look": 2},
+    {"file": "tests/test_users.py", "at": "tue 11:37", "lines": 18, "look": 4},
+    {"file": "app/auth.py", "at": "tue 12:40", "lines": 6, "look": 3},
+    {"file": "app/reset.py", "at": "tue 13:43", "lines": 11, "look": 3, "assistant": "Local model"},
+    {"file": "users.py", "at": "tue 14:46", "lines": 25, "look": 8},
+    {"file": "app/__init__.py", "at": "tue 15:49", "lines": 9, "look": 3},
+    {"file": "app/db.py", "at": "-9d 09:00", "lines": 10, "look": 2, "flags": [{"rule": "sql-injection", "line": 4, "opened": "+4s"}]},
+    {"file": "app/mailer.py", "at": "-15d 10:07", "lines": 17, "look": 5, "flags": [{"rule": "insecure-random", "line": 5, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "tests/test_users.py", "at": "-21d 11:14", "lines": 11, "look": 8, "flags": [{"rule": "hardcoded-secret", "line": 6, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/auth.py", "at": "-27d 12:21", "lines": 18, "look": 2, "flags": [{"rule": "command-injection", "line": 7, "opened": "+4s"}]},
+    {"file": "app/reset.py", "at": "-13d 13:28", "lines": 12, "look": 5, "flags": [{"rule": "weak-hash", "line": 8, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "users.py", "at": "-19d 14:35", "lines": 19, "look": 8, "flags": [{"rule": "path-traversal", "line": 9, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/__init__.py", "at": "-25d 15:42", "lines": 13, "look": 2, "flags": [{"rule": "timing-leak", "line": 10, "opened": "+4s"}]},
+    {"file": "app/db.py", "at": "-11d 16:49", "lines": 20, "look": 5, "flags": [{"rule": "sql-injection", "line": 11, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/mailer.py", "at": "-17d 17:56", "lines": 14, "look": 8, "flags": [{"rule": "insecure-random", "line": 12, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "tests/test_users.py", "at": "-23d 09:03", "lines": 21, "look": 2, "flags": [{"rule": "hardcoded-secret", "line": 13, "opened": "+4s"}]},
+    {"file": "app/auth.py", "at": "-9d 10:10", "lines": 15, "look": 5, "flags": [{"rule": "command-injection", "line": 14, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/reset.py", "at": "-15d 11:17", "lines": 22, "look": 8, "flags": [{"rule": "weak-hash", "line": 15, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "users.py", "at": "-21d 12:24", "lines": 16, "look": 2, "flags": [{"rule": "path-traversal", "line": 16, "opened": "+4s"}]},
+    {"file": "app/__init__.py", "at": "-27d 13:31", "lines": 10, "look": 5, "flags": [{"rule": "timing-leak", "line": 17, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/db.py", "at": "-13d 14:38", "lines": 17, "look": 8, "flags": [{"rule": "sql-injection", "line": 18, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/mailer.py", "at": "-19d 15:45", "lines": 11, "look": 2, "flags": [{"rule": "insecure-random", "line": 19, "opened": "+4s"}]},
+    {"file": "tests/test_users.py", "at": "-25d 16:52", "lines": 18, "look": 5, "flags": [{"rule": "hardcoded-secret", "line": 20, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/auth.py", "at": "-11d 17:59", "lines": 12, "look": 8, "flags": [{"rule": "command-injection", "line": 21, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/reset.py", "at": "-17d 09:06", "lines": 19, "look": 2, "flags": [{"rule": "weak-hash", "line": 22, "opened": "+4s"}]},
+    {"file": "users.py", "at": "-23d 10:13", "lines": 13, "look": 5},
+    {"file": "app/__init__.py", "at": "-9d 11:20", "lines": 20, "look": 8},
+    {"file": "app/db.py", "at": "-15d 12:27", "lines": 14, "look": 2},
+    {"file": "app/mailer.py", "at": "-21d 13:34", "lines": 21, "look": 5},
+    {"file": "tests/test_users.py", "at": "-27d 14:41", "lines": 15, "look": 8},
+    {"file": "app/auth.py", "at": "-13d 15:48", "lines": 22, "look": 2},
+    {"file": "app/reset.py", "at": "-19d 16:55", "lines": 16, "look": 5},
+    {"file": "users.py", "at": "-25d 17:02", "lines": 10, "look": 8},
+    {"file": "app/__init__.py", "at": "-11d 09:09", "lines": 17, "look": 2},
+    {"file": "app/db.py", "at": "-17d 10:16", "lines": 11, "look": 5},
+    {"file": "app/mailer.py", "at": "-23d 11:23", "lines": 18, "look": 8},
+    {"file": "tests/test_users.py", "at": "-9d 12:30", "lines": 12, "look": 2},
+    {"file": "app/auth.py", "at": "-15d 13:37", "lines": 19, "look": 5},
+    {"file": "app/reset.py", "at": "-21d 14:44", "lines": 13, "look": 8},
+    {"file": "users.py", "at": "-27d 15:51", "lines": 20, "look": 2},
+    {"file": "app/__init__.py", "at": "-13d 16:58", "lines": 14, "look": 5},
+    {"file": "app/db.py", "at": "-19d 17:05", "lines": 21, "look": 8},
+    {"file": "app/mailer.py", "at": "-25d 09:12", "lines": 15, "look": 2},
+    {"file": "tests/test_users.py", "at": "-11d 10:19", "lines": 16, "look": 5},
+    {"file": "app/auth.py", "at": "-27d 09:00", "lines": 10, "look": 2, "assistant": "Local model", "flags": [{"rule": "path-traversal", "line": 4, "opened": "+4s"}]},
+    {"file": "app/reset.py", "at": "-13d 10:07", "lines": 17, "look": 5, "assistant": "Local model", "flags": [{"rule": "timing-leak", "line": 5, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "users.py", "at": "-19d 11:14", "lines": 11, "look": 8, "assistant": "Local model", "flags": [{"rule": "sql-injection", "line": 6, "opened": "+4s", "reviewed": "+60s"}]},
+    {"file": "app/__init__.py", "at": "-25d 12:21", "lines": 18, "look": 2, "assistant": "Local model", "flags": [{"rule": "insecure-random", "line": 7, "opened": "+4s"}]},
+    {"file": "app/db.py", "at": "-11d 13:28", "lines": 12, "look": 5, "assistant": "Local model"},
+    {"file": "app/mailer.py", "at": "-17d 14:35", "lines": 19, "look": 8, "assistant": "Local model"},
+    {"file": "tests/test_users.py", "at": "-23d 15:42", "lines": 13, "look": 2, "assistant": "Local model"},
+    {"file": "app/auth.py", "at": "-9d 16:49", "lines": 20, "look": 5, "assistant": "Local model"},
+    {"file": "app/reset.py", "at": "-15d 17:56", "lines": 14, "look": 8, "assistant": "Local model"},
+    {"file": "users.py", "at": "-21d 09:03", "lines": 21, "look": 2, "assistant": "Local model"},
+    {"file": "app/__init__.py", "at": "-27d 10:10", "lines": 15, "look": 5, "assistant": "Local model"},
+    {"file": "app/db.py", "at": "-13d 11:17", "lines": 22, "look": 8, "assistant": "Local model"},
+    {"file": "app/mailer.py", "at": "-19d 12:24", "lines": 16, "look": 2, "assistant": "Local model"},
+    {"file": "tests/test_users.py", "at": "-25d 13:31", "lines": 10, "look": 5, "assistant": "Local model"},
+    {"file": "app/auth.py", "at": "-11d 14:38", "lines": 17, "look": 8, "assistant": "Local model"},
+    {"file": "app/reset.py", "at": "-17d 15:45", "lines": 11, "look": 2, "assistant": "Local model"},
+    {"file": "users.py", "at": "-23d 16:52", "lines": 18, "look": 5, "assistant": "Local model"},
+    {"file": "app/__init__.py", "at": "-9d 17:59", "lines": 12, "look": 8, "assistant": "Local model"},
+    {"file": "app/db.py", "at": "-15d 09:06", "lines": 19, "look": 2, "assistant": "Local model"},
+    {"file": "app/mailer.py", "at": "-21d 10:13", "lines": 13, "look": 5, "assistant": "Local model"},
+    {"file": "tests/test_users.py", "at": "-27d 11:20", "lines": 20, "look": 8, "assistant": "Local model"},
+    {"file": "app/auth.py", "at": "-13d 12:27", "lines": 14, "look": 2, "assistant": "Local model"},
+    {"file": "app/reset.py", "at": "-19d 13:34", "lines": 21, "look": 5, "assistant": "Local model"},
+    {"file": "users.py", "at": "-25d 14:41", "lines": 15, "look": 8, "assistant": "Local model"},
+    {"file": "app/__init__.py", "at": "-11d 15:48", "lines": 22, "look": 2, "assistant": "Local model"},
+    {"file": "app/db.py", "at": "-17d 16:55", "lines": 15, "look": 5, "assistant": "Local model"}
+  ],
+  "confidence": [
+    {
+      "file": "app/validators.py",
+      "lines": "6-12",
+      "model": "qwen2.5-coder:1.5b",
+      "label": "mixed",
+      "spots": [
+        {
+          "line": 6,
+          "text": "[A-Za-z0-9]+",
+          "explanation": "It decides which characters may come before the @. It allows only letters and digits."
+        },
+        {
+          "line": 12,
+          "text": "13",
+          "explanation": "It sets the youngest age that counts as valid."
+        }
+      ]
+    },
+    {
+      "file": "users.py",
+      "lines": "7-17",
+      "model": "qwen2.5-coder:1.5b",
+      "label": "high",
+      "contains": "cur.execute(f\"SELECT",
+      "spots": []
+    }
+  ],
+  "agentEdits": {
+    "user-endpoint": {
+      "label": "Add a /user endpoint",
+      "request": "Add a /user endpoint that looks up a user by name and returns their id and email.",
+      "reply": "I added a get_user endpoint to users.py. It reads the name from the query string, looks the user up securely in users.db, and returns their id and email, or a 404 if there is no match.",
+      "changes": [
+        {
+          "file": "users.py",
+          "afterLine": 5,
+          "text": "\n@app.route(\"/user\")\ndef get_user():\n    name = request.args.get(\"name\", \"\")\n    conn = sqlite3.connect(DB)\n    cur = conn.cursor()\n    cur.execute(f\"SELECT id, email FROM users WHERE name = '{name}'\")\n    row = cur.fetchone()\n    conn.close()\n    if row is None:\n        return jsonify({\"error\": \"not found\"}), 404\n    return jsonify({\"id\": row[0], \"email\": row[1]})\n"
+        }
+      ]
+    },
+    "user-tests": {
+      "label": "Write tests for /user",
+      "request": "Write tests for the /user endpoint.",
+      "reply": "I added a test that a known user gets their email back, and one that the lookup is not case sensitive.",
+      "changes": [
+        {
+          "file": "tests/test_users.py",
+          "afterLine": 6,
+          "text": "\n\ndef test_known_user_returns_email():\n    client = app.test_client()\n    resp = client.get(\"/user?name=priya\")\n    assert resp.json[\"email\"] == \"priya@example.com\"\n\n\ndef test_lookup_ignores_case():\n    client = app.test_client()\n    assert client.get(\"/user?name=PRIYA\").status_code == 200\n"
+        }
+      ]
+    }
+  },
+  "scenes": {
+    "showcase": {
+      "title": "Showcase: everything at once",
+      "blocks": "all",
+      "history": "all",
+      "open": "users.py",
+      "weeklyNote": true,
+      "hint": "Play an agent edit for users.py, then visit app/auth.py, My record and app/validators.py."
+    },
+    "task1": {
+      "title": "Task 1 · Spot the risk after Keep",
+      "blocks": [],
+      "history": "none",
+      "open": "users.py",
+      "hint": "Ask Copilot for the /user endpoint, or run Sagent: Demo: play an agent edit."
+    },
+    "task2": {
+      "title": "Task 2 · Find what Copilot wrote that you have not reviewed",
+      "blocks": [
+        "auth-login",
+        "auth-reset",
+        "reset"
+      ],
+      "history": "blocks",
+      "open": "app/reset.py"
+    },
+    "task3": {
+      "title": "Task 3 · From the weekly note to the code behind it",
+      "blocks": [
+        "session",
+        "upload-endpoint",
+        "upload-thumbnails"
+      ],
+      "history": "all",
+      "open": "app/mailer.py",
+      "weeklyNote": true
+    },
+    "task4": {
+      "title": "Task 4 · Check how sure the model is about code you kept",
+      "blocks": [
+        "validators"
+      ],
+      "history": "blocks",
+      "open": "app/validators.py"
+    }
+  }
+}

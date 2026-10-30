@@ -1,0 +1,341 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sagent demo data",
+  "description": "Static data Sagent reads instead of live sources: who wrote which lines, a history of decisions, recorded confidence results, replayable agent edits and scenes.",
+  "type": "object",
+  "required": [
+    "sagentDemo",
+    "blocks",
+    "scenes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "sagentDemo": {
+      "const": 1,
+      "description": "Format version."
+    },
+    "name": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
+    "assistant": {
+      "type": "string",
+      "description": "Default assistant name, e.g. \"Copilot (online)\" or \"Local model\"."
+    },
+    "reset": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Files restored from .sagent/start/ whenever a scene loads."
+    },
+    "blocks": {
+      "type": "object",
+      "description": "Code the assistant wrote, by name.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "lines",
+          "at"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "string",
+            "pattern": "^\\s*\\d+\\s*(-\\s*\\d+\\s*)?$",
+            "description": "\"9-13\" or \"9\""
+          },
+          "at": {
+            "type": "string",
+            "description": "When: \"now\", \"now-2m\", \"yesterday 23:04\", \"tue 16:12\" (the most recent week in which all weekday times are past), \"-12d 10:00\", \"+4s\" (after the entry), or an ISO date."
+          },
+          "assistant": {
+            "type": "string"
+          },
+          "request": {
+            "type": "string",
+            "description": "The developer's request, shown on the block card."
+          },
+          "edited": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Lines the developer changed afterwards (broken bar)."
+          },
+          "reviewed": {
+            "type": "string",
+            "description": "When: \"now\", \"now-2m\", \"yesterday 23:04\", \"tue 16:12\" (the most recent week in which all weekday times are past), \"-12d 10:00\", \"+4s\" (after the entry), or an ISO date."
+          },
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Earlier file version under .sagent/ for Show what changed; null if the assistant created the file."
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "description": "Decisions for the weekly note and My record.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "block": {
+            "type": "string",
+            "description": "A block above; file, lines, time and assistant come from it."
+          },
+          "file": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "description": "When: \"now\", \"now-2m\", \"yesterday 23:04\", \"tue 16:12\" (the most recent week in which all weekday times are past), \"-12d 10:00\", \"+4s\" (after the entry), or an ISO date."
+          },
+          "lines": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "assistant": {
+            "type": "string"
+          },
+          "look": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Seconds on screen before the developer moved on."
+          },
+          "reviewed": {
+            "type": "string",
+            "description": "When: \"now\", \"now-2m\", \"yesterday 23:04\", \"tue 16:12\" (the most recent week in which all weekday times are past), \"-12d 10:00\", \"+4s\" (after the entry), or an ISO date."
+          },
+          "undone": {
+            "type": "boolean"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rule"
+              ],
+              "properties": {
+                "rule": {
+                  "enum": [
+                    "sql-injection",
+                    "command-injection",
+                    "code-injection",
+                    "unsafe-deserialization",
+                    "xss",
+                    "path-traversal",
+                    "timing-leak",
+                    "weak-hash",
+                    "insecure-random",
+                    "hardcoded-secret",
+                    "tls-verify-off"
+                  ],
+                  "description": "Rule id. For block entries the flag must be one Sagent's rules find in the block."
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Label in My record. Defaults to the rule's own."
+                },
+                "opened": {
+                  "type": "string",
+                  "description": "When: \"now\", \"now-2m\", \"yesterday 23:04\", \"tue 16:12\" (the most recent week in which all weekday times are past), \"-12d 10:00\", \"+4s\" (after the entry), or an ISO date."
+                },
+                "reviewed": {
+                  "type": "string",
+                  "description": "When: \"now\", \"now-2m\", \"yesterday 23:04\", \"tue 16:12\" (the most recent week in which all weekday times are past), \"-12d 10:00\", \"+4s\" (after the entry), or an ISO date."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "confidence": {
+      "type": "array",
+      "description": "Recorded confidence results, used instead of a local model when the code still matches.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "lines",
+          "model",
+          "label",
+          "spots"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "label": {
+            "enum": [
+              "high",
+              "mixed",
+              "low"
+            ]
+          },
+          "contains": {
+            "type": "string",
+            "description": "Text that must appear in the range."
+          },
+          "spots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "line",
+                "text"
+              ],
+              "properties": {
+                "line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "text": {
+                  "type": "string"
+                },
+                "occurrence": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "explanation": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "agentEdits": {
+      "type": "object",
+      "description": "Edits Sagent replays like Copilot agent mode.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "request",
+          "reply",
+          "changes"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "request": {
+            "type": "string"
+          },
+          "reply": {
+            "type": "string"
+          },
+          "assistant": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "afterLine",
+                "text"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "afterLine": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "blocks",
+          "history"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "blocks": {
+            "oneOf": [
+              {
+                "const": "all"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "history": {
+            "enum": [
+              "all",
+              "blocks",
+              "none"
+            ]
+          },
+          "open": {
+            "type": "string"
+          },
+          "weeklyNote": {
+            "type": "boolean"
+          },
+          "hint": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
