@@ -178,7 +178,8 @@
       "blocks": [],
       "history": "none",
       "open": "users.py",
-      "hint": "Ask Copilot for the /user endpoint, or run Sagent: Demo: play an agent edit."
+      "play": "user-endpoint",
+      "hint": "Copilot writes the /user endpoint into users.py as soon as the scene loads. To replay it, load the scene again."
     },
     "task2": {
       "title": "Task 2 · Find what Copilot wrote that you have not reviewed",
